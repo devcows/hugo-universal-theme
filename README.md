@@ -14,7 +14,7 @@ Sponsor this project:
 1My6zRZA4YKdX78aiZKZhWUWfFmCSDafZ6
 ```
 
-This Hugo theme was ported from [Bootstrapious](http://bootstrapious.com/p/universal-business-e-commerce-template) for training and fun. It has a very nice and customizable landing page, a comments system by Disqus, site search by Google, contact forms by Formspree, Google Analytics, and optional widgets for the sidebar.
+This Hugo theme was ported from [Bootstrapious](http://bootstrapious.com/p/universal-business-e-commerce-template) for training and fun. It has a very nice and customizable landing page, a comments system by Disqus, site search by Google, a contact form for the form backend of your choice (Formspree, Web3Forms, ...), Google Analytics, and optional widgets for the sidebar.
 
 ![screenshot](https://raw.githubusercontent.com/devcows/hugo-universal-theme/master/images/screenshot.png)
 
@@ -62,7 +62,7 @@ This Hugo theme was ported from [Bootstrapious](http://bootstrapious.com/p/unive
   * Features
   * Customers
   * Recent posts
-* Contact form by Formspree
+* Contact form for any form backend (Formspree, Formspark, Web3Forms, Getform, self-hosted, ...)
 * Google search
 * Disqus comments
 * Google Analytics
@@ -173,15 +173,21 @@ Example configuration:
     direction = "Desamparados Station, Distrito de Lima 15001, Peru"
 ```
 
-Since Hugo sites are static, the contact form uses [Formspree](https://formspree.io/) as a proxy. The form makes a POST request to their servers to send the actual email. Formspree and the submissions for the free plan are limited, [checkout the plans for details](https://formspree.io/plans).
+Since Hugo sites are static, the contact form posts to an external form backend that sends the actual email or notification. The theme is not tied to one provider: set `contact_form_action` to the endpoint URL of any service that accepts a plain HTML form POST, for example [Formspree](https://formspree.io/) (the original default), [Formspark](https://formspark.io/), [Web3Forms](https://web3forms.com/), [Getform](https://getform.io/), a self-hosted endpoint, or [Minuteform](https://minuteform.pages.dev/) (open source, free plan; disclosure: I maintain it). Free-plan limits differ by provider, so check the plans of the one you pick.
 
-To enable the form in the contact page, just type your Formspree email in the `config.toml` file, and specify whether to use ajax(paid) to send request or plain HTTP POST(free). Also there is the possibility to enable a captcha using recaptcha.
+`formspree_action` is still read if `contact_form_action` is not set, so existing sites keep working.
 
 ```toml
 [params]
-    email = "your@email.com"
+    contact_form_action = "https://your-form-backend.example/endpoint"
+    # use ajax to send the request (the endpoint must answer with JSON) or a plain HTTP POST
     contact_form_ajax = false
 
+    # optional hidden spam-trap field; use the field name your provider expects
+    # (Formspree and Minuteform use "_gotcha")
+    contact_form_honeypot = "_gotcha"
+
+    # optional reCAPTCHA widget (your provider must verify it)
     enableRecaptchaInContactForm = true
     googleRecaptchaKey = "site_key_for_google_recaptcha"
 ```
