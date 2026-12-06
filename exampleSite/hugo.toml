@@ -424,12 +424,20 @@ pluralizelisttitles = false
     # - test a dummy email yourself
     # - you're done. Happy mailing!
     #
-    # Enable the contact form by entering your Formspree.io endpoint url
-    formspree_action = "https://formspree.io/sample/of/endpoint"
+    # The form works with any backend that accepts a plain HTML form POST (Formspree,
+    # Formspark, Web3Forms, Getform, a self-hosted endpoint, Minuteform, ...).
+    # Enable the contact form by entering your backend's endpoint url
+    # (`formspree_action` is still read if `contact_form_action` is not set):
+    contact_form_action = "https://formspree.io/sample/of/endpoint"
     contact_form_ajax = false
 
-    # Formspree form supports Google reCAPTCHA Key (type v2).
-    # If you use this feature, you should enable reCAPTCHA feature in the Formspree dashboard.
+    # Optional spam trap: adds a hidden field with this name that visitors never see.
+    # Many backends drop submissions where it is filled in (Formspree and Minuteform
+    # use "_gotcha"; check your provider's docs for the name it expects).
+    # contact_form_honeypot = "_gotcha"
+
+    # If your form backend supports Google reCAPTCHA (type v2), e.g. Formspree, the widget can be shown here.
+    # If you use this feature, you should enable reCAPTCHA in your form provider's dashboard.
     #
     # By default, Formspree use a redirect page for recaptcha widget.
     # If you use a recaptcha widget in your contact page, you should do next steps.

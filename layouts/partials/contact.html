@@ -7,7 +7,9 @@
 
                 {{ .Content }}
 
-                {{ if isset .Site.Params "formspree_action" }}
+                {{/* contact_form_action works with any form backend; formspree_action is still read for backwards compatibility */}}
+                {{ $formAction := .Site.Params.contact_form_action | default .Site.Params.formspree_action }}
+                {{ if $formAction }}
 
                 <div class="heading">
                   <h3>{{ i18n "contactForm" }}</h3>
@@ -15,7 +17,7 @@
 
                 <div id="contact-message"></div>
 
-                <form {{ with .Site.Params.contact_form_ajax }}class="contact-form-ajax"{{ else }}{{ end }} method="post" action="{{ .Site.Params.formspree_action }}">
+                <form {{ with .Site.Params.contact_form_ajax }}class="contact-form-ajax"{{ else }}{{ end }} method="post" action="{{ $formAction }}">
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="form-group">
@@ -35,6 +37,11 @@
                                 <textarea id="message" class="form-control" name="message" required></textarea>
                             </div>
                         </div>
+                        {{ with .Site.Params.contact_form_honeypot }}
+                        <div style="display:none" aria-hidden="true">
+                            <input type="text" name="{{ . }}" tabindex="-1" autocomplete="off">
+                        </div>
+                        {{ end }}
                         {{ if and .Site.Params.enableRecaptchaInContactForm .Site.Params.googleRecaptchaKey }}
                         <div class="col-sm-12">
                             <div class="g-recaptcha" data-sitekey="{{ .Site.Params.googleRecaptchaKey }}"></div>
